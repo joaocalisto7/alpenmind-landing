@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AlpenMind — Swiss AI Insights</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- i18next via CDN -->
+  <script src="https://unpkg.com/i18next@22.5.1/dist/umd/i18next.min.js"></script>
+  <!-- Plausible Analytics (replace data-domain value) -->
+  <script defer data-domain="alpenmind.vercel.app" src="https://plausible.io/js/script.js"></script>
+  <style>
+    .chip { @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-white to-slate-50 text-slate-900">
+  <header class="sticky top-0 z-30 w-full border-b bg-white/80 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2">
+        <img src="logo.svg" alt="AlpenMind" class="h-6 w-6">
+        <span class="text-lg font-bold tracking-tight" id="brand">AlpenMind</span>
+        <span class="ml-2 rounded bg-slate-100 px-2 py-0.5 text-xs">CH</span>
+      </div>
+      <select id="lang" class="rounded-md border px-2 py-1 text-xs">
+        <option value="de">Deutsch 🇩🇪</option>
+        <option value="fr">Français 🇫🇷</option>
+        <option value="it">Italiano 🇮🇹</option>
+        <option value="en">English 🇬🇧</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- HERO -->
+    <section class="py-14 sm:py-20 text-center">
+      <span class="mb-4 inline-block rounded bg-slate-100 px-3 py-1 text-xs" data-i18n="hero.badge">Swiss AI Insights</span>
+      <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl" data-i18n="hero.title">Produktivität mit KI – aus der Schweiz</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-slate-600" data-i18n="hero.body">Praktische Tipps, Tools und Workflows. Mehrsprachig, pragmatisch, datenschutzfreundlich.</p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <a href="#newsletter" class="rounded-2xl bg-slate-900 px-6 py-2 text-white" data-i18n="hero.cta">Newsletter abonnieren</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="py-6 sm:py-10 text-center">
+      <h2 class="text-2xl font-bold" data-i18n="about.title">Warum AlpenMind?</h2>
+      <p class="mt-3 text-slate-600" data-i18n="about.p1">Wir kuratieren KI‑Tipps und Tools, die in der Schweiz funktionieren – ohne Hype, mit Fokus auf Nutzen.</p>
+      <p class="mt-1 text-slate-600" data-i18n="about.p2">Mehrsprachig (DE/FR/IT/EN), klare Anleitungen und Empfehlungen, die Zeit sparen.</p>
+      <p class="mt-1 text-slate-600" data-i18n="about.p3">Kein Spam. 1–2 E‑Mails pro Monat. Abmeldung jederzeit.</p>
+      <div class="mt-4 flex items-center justify-center gap-3 text-sm text-slate-500">
+        <span class="chip">🌍 <span>DE/FR/IT/EN</span></span>
+        <span class="chip">🛡️ <span data-i18n="about.p1">Datenschutz‑fokussiert</span></span>
+      </div>
+    </section>
+
+    <!-- RECOMMENDED -->
+    <section class="py-10">
+      <div class="mx-auto max-w-5xl">
+        <h2 class="mb-2 text-center text-2xl font-bold" data-i18n="recs.title">Empfohlene KI‑Werkzeuge</h2>
+        <p class="mb-6 text-center text-xs text-slate-500" data-i18n="recs.note">Affiliate‑Hinweis: Manche Links können eine kleine Provision generieren – für dich ohne Mehrkosten.</p>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="recs"></div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="py-10">
+      <div class="mx-auto max-w-5xl">
+        <h2 class="mb-6 text-center text-2xl font-bold">Blog</h2>
+        <div class="grid gap-4 md:grid-cols-3" id="blog"></div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-xl text-center">
+        <h2 class="text-2xl font-bold" data-i18n="newsletter.title">Warteliste & Newsletter</h2>
+        <p class="mt-2 text-slate-600" data-i18n="newsletter.desc">Trag dich ein und erhalte die besten KI‑Workflows für Alltag & Business.</p>
+        <form id="form" class="mt-6 flex gap-2">
+          <input type="email" name="email" required class="w-full rounded border px-3 py-2" placeholder="dein.name@beispiel.ch" data-i18n-placeholder="newsletter.placeholder">
+          <button type="submit" class="whitespace-nowrap rounded bg-slate-900 px-4 py-2 text-white" data-i18n="newsletter.btn">Anmelden</button>
+        </form>
+        <p id="form-ok" class="mt-2 hidden text-sm text-green-600" data-i18n="newsletter.ok">Danke! Prüfe bitte deine E‑Mails.</p>
+        <p id="form-err" class="mt-2 hidden text-xs text-red-600" data-i18n="newsletter.err">Ups, etwas ist schiefgelaufen. Versuche es erneut.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-16 border-t bg-white/60">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
+      <p class="text-xs text-slate-500">© 2025 AlpenMind – Made for Switzerland</p>
+      <div class="flex items-center gap-4 text-xs text-slate-500">
+        <a class="hover:underline" href="#" data-i18n="footer.privacy">Datenschutz</a>
+        <a class="hover:underline" href="#" data-i18n="footer.legal">Rechtliches</a>
+        <a class="hover:underline" href="#" data-i18n="footer.imprint">Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- i18n resources ---
+    const resources = {
+      de: {
+        translation: {
+          brand: "AlpenMind",
+          ch: "CH",
+          hero: { badge: "Swiss AI Insights", title: "Produktivität mit KI – aus der Schweiz", body: "Praktische Tipps, Tools und Workflows. Mehrsprachig, pragmatisch, datenschutzfreundlich.", cta: "Newsletter abonnieren" },
+          about: { title: "Warum AlpenMind?", p1: "Wir kuratieren KI‑Tipps und Tools, die in der Schweiz funktionieren – ohne Hype, mit Fokus auf Nutzen.", p2: "Mehrsprachig (DE/FR/IT/EN), klare Anleitungen und Empfehlungen, die Zeit sparen.", p3: "Kein Spam. 1–2 E‑Mails pro Monat. Abmeldung jederzeit." },
+          recs: { title: "Empfohlene KI‑Werkzeuge", note: "Affiliate‑Hinweis: Manche Links können eine kleine Provision generieren – für dich ohne Mehrkosten.", open: "Öffnen" },
+          newsletter: { title: "Warteliste & Newsletter", desc: "Trag dich ein und erhalte die besten KI‑Workflows für Alltag & Business.", placeholder: "dein.name@beispiel.ch", btn: "Anmelden", ok: "Danke! Prüfe bitte deine E‑Mails.", err: "Ups, etwas ist schiefgelaufen. Versuche es erneut." },
+          footer: { legal: "Rechtliches", imprint: "Impressum", privacy: "Datenschutz" }
+        }
+      },
+      fr: {
+        translation: {
+          brand: "AlpenMind", ch: "CH",
+          hero: { badge: "Swiss AI Insights", title: "Productivité avec l’IA – depuis la Suisse", body: "Conseils pratiques, outils et workflows. Multilingue, pragmatique, respectueux de la vie privée.", cta: "S’abonner à la newsletter" },
+          about: { title: "Pourquoi AlpenMind ?", p1: "Nous sélectionnons des conseils et outils IA qui fonctionnent en Suisse – sans hype, orientés résultats.", p2: "Multilingue (DE/FR/IT/EN), guides clairs et recommandations qui font gagner du temps.", p3: "Pas de spam. 1–2 emails par mois. Désinscription à tout moment." },
+          recs: { title: "Outils IA recommandés", note: "Avertissement d’affiliation : certains liens peuvent générer une petite commission – sans coût supplémentaire pour vous.", open: "Ouvrir" },
+          newsletter: { title: "Liste d’attente & newsletter", desc: "Inscrivez‑vous pour recevoir nos meilleurs workflows IA pour le quotidien et le business.", placeholder: "votre.nom@exemple.ch", btn: "S’inscrire", ok: "Merci ! Veuillez vérifier votre email.", err: "Oups, une erreur s’est produite. Réessayez." },
+          footer: { legal: "Mentions légales", imprint: "Mentions", privacy: "Protection des données" }
+        }
+      },
+      it: {
+        translation: {
+          brand: "AlpenMind", ch: "CH",
+          hero: { badge: "Swiss AI Insights", title: "Produttività con l’IA – dalla Svizzera", body: "Consigli pratici, strumenti e flussi di lavoro. Multilingue, pragmatico, attento alla privacy.", cta: "Iscriviti alla newsletter" },
+          about: { title: "Perché AlpenMind?", p1: "Selezioniamo suggerimenti e strumenti IA che funzionano in Svizzera – senza hype, orientati ai risultati.", p2: "Multilingue (DE/FR/IT/EN), guide chiare e consigli che fanno risparmiare tempo.", p3: "Niente spam. 1–2 email al mese. Disiscrizione in qualsiasi momento." },
+          recs: { title: "Strumenti IA consigliati", note: "Avvertenza affiliati: alcuni link possono generare una piccola commissione – senza costi per te.", open: "Apri" },
+          newsletter: { title: "Lista d’attesa & newsletter", desc: "Iscriviti per ricevere i migliori workflow IA per vita e business.", placeholder: "nome.cognome@esempio.ch", btn: "Iscriviti", ok: "Grazie! Controlla la tua email.", err: "Ops, qualcosa è andato storto. Riprova." },
+          footer: { legal: "Note legali", imprint: "Note legali", privacy: "Protezione dati" }
+        }
+      },
+      en: {
+        translation: {
+          brand: "AlpenMind", ch: "CH",
+          hero: { badge: "Swiss AI Insights", title: "Productivity with AI – from Switzerland", body: "Practical tips, tools and workflows. Multilingual, pragmatic, privacy‑friendly.", cta: "Subscribe to newsletter" },
+          about: { title: "Why AlpenMind?", p1: "We curate AI tips and tools that actually work in Switzerland – no hype, utility first.", p2: "Multilingual (DE/FR/IT/EN), clear guides and recommendations that save time.", p3: "No spam. 1–2 emails per month. Unsubscribe anytime." },
+          recs: { title: "Recommended AI tools", note: "Affiliate note: some links may generate a small commission – at no extra cost to you.", open: "Open" },
+          newsletter: { title: "Waitlist & Newsletter", desc: "Join to receive our best AI workflows for life and business.", placeholder: "your.name@example.ch", btn: "Join", ok: "Thanks! Please check your email.", err: "Oops, something went wrong. Try again." },
+          footer: { legal: "Legal", imprint: "Imprint", privacy: "Privacy" }
+        }
+      }
+    };
+
+    const RECS = [
+      { name: "ChatGPT Plus", desc: { de: "Premium-Chat & Tools.", fr: "Chat premium & outils.", it: "Chat premium e strumenti.", en: "Premium chat & tools." }, url: "https://chat.openai.com/#aff" },
+      { name: "Jasper", desc: { de: "Marketing-Templates & Copy.", fr: "Templates marketing & copy.", it: "Template marketing & copy.", en: "Marketing templates & copy." }, url: "https://www.jasper.ai/?ref=yourid" },
+      { name: "Notion AI", desc: { de: "Dokumente & Wissen mit KI.", fr: "Documents & connaissances avec IA.", it: "Documenti & knowledge con IA.", en: "Docs & knowledge with AI." }, url: "https://www.notion.so/product/ai?ref=yourid" },
+      { name: "Copy.ai", desc: { de: "Social & Blog Inhalte.", fr: "Contenu social & blog.", it: "Contenuti social & blog.", en: "Social & blog content." }, url: "https://www.copy.ai?via=yourid" }
+    ];
+
+    const BLOG = [
+      { slug: "warum-alpenmind", title: {de:"Warum AlpenMind?", fr:"Pourquoi AlpenMind ?", it:"Perché AlpenMind?", en:"Why AlpenMind?"},
+        excerpt: {de:"KI ohne Hype: klare Workflows, echte Produktivität, Datenschutz.", fr:"IA sans hype : workflows clairs, vraie productivité, respect des données.", it:"IA senza hype: flussi chiari, produttività reale, privacy.", en:"AI without the hype: clear workflows, real productivity, privacy."}},
+      { slug: "3-ki-usecases", title: {de:"3 schnelle KI-Use-Cases", fr:"3 cas d’usage IA rapides", it:"3 usi rapidi dell’IA", en:"3 quick AI use cases"},
+        excerpt: {de:"E-Mail-Zusammenfassung, To-do aus Meeting, Social-Post-Entwurf.", fr:"Résumé d’e-mails, to‑do de réunion, brouillon social.", it:"Riassunto email, to‑do dal meeting, bozza social.", en:"Email summary, meeting to‑dos, social post draft."}},
+      { slug: "newsletter", title: {de:"Neu: AlpenMind Newsletter", fr:"Nouveau : newsletter AlpenMind", it:"Nuova: newsletter AlpenMind", en:"New: AlpenMind newsletter"},
+        excerpt: {de:"1–2x/Monat Best-of KI‑Workflows für Alltag & Business.", fr:"1–2 fois/mois, les meilleurs workflows IA.", it:"1–2 volte/mese, i migliori workflow IA.", en:"1–2 times/month, the best AI workflows."}}
+    ];
+
+    // Setup i18n
+    const browserLng = (navigator.languages && navigator.languages[0] || navigator.language || "de").slice(0,2);
+    i18next.init({ resources, lng: browserLng, fallbackLng: "de" }, function() {
+      applyTranslations();
+      buildRecs();
+      buildBlog();
+      setupForm();
+      document.getElementById("lang").value = i18next.language.slice(0,2);
+    });
+
+    document.getElementById("lang").addEventListener("change", (e) => {
+      i18next.changeLanguage(e.target.value, applyTranslations);
+      buildRecs();
+      buildBlog();
+    });
+
+    function t(path) { return i18next.t(path); }
+
+    function applyTranslations() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+      });
+    }
+
+    function buildRecs() {
+      const container = document.getElementById("recs");
+      container.innerHTML = "";
+      const lng = i18next.language.slice(0,2);
+      RECS.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border bg-white shadow-sm p-4 flex flex-col";
+        const title = document.createElement("h3");
+        title.className = "text-base font-semibold";
+        title.textContent = r.name;
+        const desc = document.createElement("p");
+        desc.className = "text-sm text-slate-600 mb-4";
+        desc.textContent = r.desc[lng] || r.desc.en;
+        const btn = document.createElement("a");
+        btn.className = "mt-auto inline-block w-full rounded bg-slate-900 px-4 py-2 text-center text-white";
+        btn.href = r.url; btn.target = "_blank"; btn.rel = "noopener noreferrer";
+        btn.textContent = t("recs.open");
+        card.appendChild(title); card.appendChild(desc); card.appendChild(btn);
+        container.appendChild(card);
+      });
+    }
+
+    function buildBlog() {
+      const container = document.getElementById("blog");
+      container.innerHTML = "";
+      const lng = i18next.language.slice(0,2);
+      BLOG.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "rounded-2xl border bg-white shadow-sm p-4";
+        const h3 = document.createElement("h3"); h3.className="text-base font-semibold";
+        h3.textContent = p.title[lng] || p.title.en;
+        const ex = document.createElement("p"); ex.className="text-sm text-slate-600 mt-1";
+        ex.textContent = p.excerpt[lng] || p.excerpt.en;
+        card.appendChild(h3); card.appendChild(ex);
+        container.appendChild(card);
+      });
+    }
+
+    function setupForm() {
+      const form = document.getElementById("form");
+      const ok = document.getElementById("form-ok");
+      const err = document.getElementById("form-err");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        try {
+          // Replace with your Formspree endpoint
+          const res = await fetch("https://formspree.io/f/your_form_id", { method: "POST", body: fd, headers: { Accept: "application/json" }});
+          if (res.ok) { ok.classList.remove("hidden"); err.classList.add("hidden"); form.reset(); }
+          else { err.classList.remove("hidden"); ok.classList.add("hidden"); }
+        } catch {
+          err.classList.remove("hidden"); ok.classList.add("hidden");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
